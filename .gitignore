@@ -1,2 +1,4 @@
 env
-.py[c,o]
+__pycache__
+
+.py[o,c]
