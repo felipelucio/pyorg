@@ -9,11 +9,21 @@ import ledger
 import wiki
 import daemon
 
-DEFAULT_CONFIG = os.path.expanduser( '~/.organizer/config.ini' )
+DEFAULT_ROOT = '~/.organizer/'
+DEFAULT_CONFIG = 'config.ini'
+DEFAULT_TODO_ROOT = 'todo'
+DEFAULT_TODO = 'todo_{year}.md'
+DEFAULT_TODO_DONE = 'done_{year}.md'
 
 config = configparser.ConfigParser()
-config['shared'] = {}
-config['todo'] = {}
+config['shared'] = {
+    'root': DEFAULT_ROOT,
+}
+config['todo'] = {
+    'root': DEFAULT_TODO_ROOT,
+    'filename': DEFAULT_TODO,
+    'done_filename': DEFAULT_TODO_DONE,
+}
 config['calendar'] = {}
 config['journal'] = {}
 config['ledger'] = {}
@@ -29,12 +39,17 @@ def load_config(config: configparser.ConfigParser, path: str) -> None:
         save_config(config, path)
 
 def save_config(config: configparser.ConfigParser, path: str) -> None:
+    base = os.path.dirname(path)
+    if not os.path.isdir(base):
+        os.makedirs(base)
+
     with open(path, 'w') as f:
         config.write(f)
 
 if __name__ == "__main__":
+    c_file = os.path.join(os.path.expanduser(DEFAULT_ROOT), DEFAULT_CONFIG)
     parser = argparse.ArgumentParser(prog="org")
-    parser.add_argument('--config', default=DEFAULT_CONFIG)
+    parser.add_argument('--config', default=c_file)
     subparsers = parser.add_subparsers(dest='cmd')
 
     todo.register(subparsers)
