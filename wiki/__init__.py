@@ -7,5 +7,5 @@ def register(subparsers):
     wiki_search_parser = wiki_subparsers.add_parser('search')
     wiki_serve_parser = wiki_subparsers.add_parser('serve')
 
-def exec(args: argparse.Namespace, config):
-    print("wiki", args.action)
+def exec(args: dict, config):
+    print("wiki", args['action'])

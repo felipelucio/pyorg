@@ -7,5 +7,5 @@ def register(subparsers):
     jor_filter_parser = jor_subparsers.add_parser('filter')
     jor_edit_parser = jor_subparsers.add_parser('edit')
 
-def exec(args: argparse.Namespace, config):
-    print("journal", args.action)
+def exec(args: dict, config):
+    print("journal", args['action'])

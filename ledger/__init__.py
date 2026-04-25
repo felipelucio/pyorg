@@ -9,5 +9,5 @@ def register(subparsers):
     led_register_parser = led_subparsers.add_parser('register')
     led_accounts_parser = led_subparsers.add_parser('accounts')
 
-def exec(args: argparse.Namespace, config):
-    print("ledger", args.action)
+def exec(args: dict, config):
+    print("ledger", args['action'])

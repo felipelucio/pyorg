@@ -3,7 +3,7 @@ import argparse
 import configparser
 
 import todo
-import calendar
+import calendar_
 import journal
 import ledger
 import wiki
@@ -19,11 +19,34 @@ config = configparser.ConfigParser()
 config['shared'] = {
     'root': DEFAULT_ROOT,
 }
+
 config['todo'] = {
     'root': DEFAULT_TODO_ROOT,
     'filename': DEFAULT_TODO,
     'done_filename': DEFAULT_TODO_DONE,
+    'list_on_add': "True",
+    'list_on_finish': "True",
+    'list_on_delete': "True",
 }
+config['todo.colors'] = {
+    'clear': "\033[39m\033[49m",
+    'finished': "\033[38;5;8m",
+    'priority': "\033[39m\033[49m",
+    'priority_A': "\033[38;5;196m",
+    'priority_B': "\033[38;5;202m",
+    'priority_C': "\033[38;5;220m",
+    'priority_D': "\033[38;5;114m",
+    'priority_E': "\033[38;5;82m",
+    'finished_date': "\033[38;5;240m",
+    'created_date': "\033[38;5;14m",
+    'text': "\033[38;5;12m",
+    'tags': "\033[38;5;141m",
+    'context': "\033[38;5;40m",
+    'due_date': "\033[38;5;11m",
+    'custom': "\033[39m\033[49m",
+    'id': "\033[39m\033[49m",
+}
+
 config['calendar'] = {}
 config['journal'] = {}
 config['ledger'] = {}
@@ -53,19 +76,19 @@ if __name__ == "__main__":
     subparsers = parser.add_subparsers(dest='cmd')
 
     todo.register(subparsers)
-    calendar.register(subparsers)
+    calendar_.register(subparsers)
     journal.register(subparsers)
     ledger.register(subparsers)
     wiki.register(subparsers)
     daemon.register(subparsers)
 
-    args = parser.parse_args()
-    load_config(config, args.config)
-    match args.cmd:
+    args = vars(parser.parse_args())
+    load_config(config, args['config'])
+    match args.get('cmd'):
         case 'todo':
             todo.exec(args, config)
         case 'calendar' | 'cal':
-            calendar.exec(args, config)
+            calendar_.exec(args, config)
         case 'journal' | 'jor':
             journal.exec(args, config)
         case 'ledger' | 'led':

@@ -7,5 +7,5 @@ def register(subparsers):
     cal_del_parser = cal_subparsers.add_parser('delete')
     cal_filter_parser = cal_subparsers.add_parser('filter')
 
-def exec(args: argparse.Namespace):
-    print("calendar", args.action)
+def exec(args: dict, config):
+    print("calendar", args['action'])
