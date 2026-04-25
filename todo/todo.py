@@ -268,12 +268,12 @@ class Todo:
         return [os.path.expanduser(todo_file), os.path.expanduser(done_file)]
 
     @classmethod
-    def parse_todo(cls, config) -> 'Todo':
+    def open(cls, config) -> 'Todo':
         files = cls.file_names(config)
         todo_file = files[0]
         done_file = files[1]
 
-        todo = Todo(config)
+        todo = cls(config)
         if os.path.isfile(todo_file):
             with open(todo_file, 'r') as f:
                 for line in f.readlines():

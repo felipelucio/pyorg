@@ -11,9 +11,6 @@ import daemon
 
 DEFAULT_ROOT = '~/.organizer/'
 DEFAULT_CONFIG = 'config.ini'
-DEFAULT_TODO_ROOT = 'todo'
-DEFAULT_TODO = 'todo_{year}.md'
-DEFAULT_TODO_DONE = 'done_{year}.md'
 
 config = configparser.ConfigParser()
 config['shared'] = {
@@ -21,9 +18,9 @@ config['shared'] = {
 }
 
 config['todo'] = {
-    'root': DEFAULT_TODO_ROOT,
-    'filename': DEFAULT_TODO,
-    'done_filename': DEFAULT_TODO_DONE,
+    'root': 'todo',
+    'filename': 'todo_{year}.md',
+    'done_filename': 'done_{year}.md',
     'list_on_add': "True",
     'list_on_finish': "True",
     'list_on_delete': "True",
@@ -47,7 +44,12 @@ config['todo.colors'] = {
     'id': "\033[39m\033[49m",
 }
 
-config['calendar'] = {}
+config['calendar'] = {
+    'root': 'calendar',
+    'filename': 'cal_{year}.md',
+    'create_until': '1 month',
+}
+
 config['journal'] = {}
 config['ledger'] = {}
 config['wiki'] = {}

@@ -23,12 +23,12 @@ def register(subparsers):
     del_parser = todo_subparsers.add_parser('delete')
     del_parser.add_argument("id", nargs="+")
 
-def _print_list(todo, args):
+def _print_list(todo: Todo, args):
     for r in todo.list_registers(args):
         print(r)
 
 def exec(args: dict, config):
-    todo = Todo.parse_todo(config)
+    todo = Todo.open(config)
     match args['action']:
         case 'add':
             reg = TodoRegister.parse(args['register'])
@@ -45,12 +45,12 @@ def exec(args: dict, config):
             todo.finish(args)
             todo.save(config)
             if config['todo']['list_on_finish']:
-                todo = Todo.parse_todo(config)
+                todo = Todo.open(config)
                 _print_list(todo, args)
 
         case 'delete':
             todo.delete(args)
             todo.save(config)
             if config['todo']['list_on_delete']:
-                todo = Todo.parse_todo(config)
+                todo = Todo.open(config)
                 _print_list(todo, args)
