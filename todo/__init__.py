@@ -1,26 +1,32 @@
 import argparse
 from todo.todo import Todo, TodoRegister
 
+todo_parser = None
 def register(subparsers):
-    todo_parser = subparsers.add_parser('todo')
-    todo_parser.add_argument('--created_date_ini', '-cdi')
-    todo_parser.add_argument('--created_date_end', '-cde')
-    todo_subparsers = todo_parser.add_subparsers(dest='action')
+    global todo_parser
+    todo_parser = subparsers.add_parser('todo', help="todo command")
+    todo_parser.set_defaults(cmd='todo')
+    todo_parser.add_argument('-cdi', help='Starting creation date')
+    todo_parser.add_argument('-cde', help='Ending creation date')
+    todo_subparsers = todo_parser.add_subparsers(dest='action', metavar="", required=True, title="actions")
     
+    # help
+    help_parser = todo_subparsers.add_parser('help', help="this help")
+
     # add
-    add_parser = todo_subparsers.add_parser('add')
+    add_parser = todo_subparsers.add_parser('add', help="add a todo register")
     add_parser.add_argument('register')
 
     # finish
-    end_parser = todo_subparsers.add_parser('finish', aliases=['check'])
+    end_parser = todo_subparsers.add_parser('finish', aliases=['check'], help="finish a todo register")
     end_parser.add_argument("id", nargs="+")
     
     # list
-    list_parser = todo_subparsers.add_parser('list')
+    list_parser = todo_subparsers.add_parser('list', help="list todo registers")
     list_parser.add_argument("--finished", "-f", action='store_true')
     
     # delete
-    del_parser = todo_subparsers.add_parser('delete')
+    del_parser = todo_subparsers.add_parser('delete', help="delete a todo register")
     del_parser.add_argument("id", nargs="+")
 
 def _print_list(todo: Todo, args):
@@ -54,3 +60,7 @@ def exec(args: dict, config):
             if config['todo']['list_on_delete']:
                 todo = Todo.open(config)
                 _print_list(todo, args)
+
+        case 'help' | _:
+            if todo_parser:
+                todo_parser.print_help()

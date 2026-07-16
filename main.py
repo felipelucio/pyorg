@@ -73,9 +73,12 @@ def save_config(config: configparser.ConfigParser, path: str) -> None:
 
 if __name__ == "__main__":
     c_file = os.path.join(os.path.expanduser(DEFAULT_ROOT), DEFAULT_CONFIG)
-    parser = argparse.ArgumentParser(prog="org")
+    parser = argparse.ArgumentParser(prog="org", description="Personal Organizer")
     parser.add_argument('--config', default=c_file)
-    subparsers = parser.add_subparsers(dest='cmd')
+    subparsers = parser.add_subparsers(dest='command', metavar="", title="Commands", required=True)
+    help_parser = subparsers.add_parser('help', help="help command")
+    help_parser.add_argument("args")
+    help_parser.set_defaults(cmd='help')
 
     todo.register(subparsers)
     calendar_.register(subparsers)
@@ -86,7 +89,7 @@ if __name__ == "__main__":
 
     args = vars(parser.parse_args())
     load_config(config, args['config'])
-    match args.get('cmd'):
+    match args.get('command'):
         case 'todo':
             todo.exec(args, config)
         case 'calendar' | 'cal':
@@ -99,3 +102,5 @@ if __name__ == "__main__":
             wiki.exec(args, config)
         case 'daemon':
             daemon.exec(args, config)
+        case 'help':
+            print("Use `{} help` to command usage".format(args.get('args')))
