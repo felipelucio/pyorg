@@ -211,19 +211,31 @@ class Todo:
         self.registers.append(reg)
 
     def finish(self, args):
-        for arg_id in args['id']:
+        for arg_id in args.ids:
+            found = False
+            arg_id = arg_id.replace('id:', '', 1)
             for r in self.registers:
                 if arg_id == r.id:
                     r.finished = True
                     r.finished_date = dates.iso_year()
+                    found = True
+                    print("{} finished".format(arg_id))
                     break
+            if not found:
+                print("{} not found".format(arg_id))
 
     def delete(self, args):
-        for arg_id in args['id']:
+        for arg_id in args.ids:
+            found = False
+            arg_id = arg_id.replace('id:', '', 1)
             for r in self.registers:
                 if arg_id == r.id:
                     self.registers.remove(r)
+                    found = True
+                    print("{} deleted".format(arg_id))
                     break
+            if not found:
+                print("{} not found".format(arg_id))
 
     def save(self, config):
         files = self.file_names(config)
@@ -247,11 +259,18 @@ class Todo:
     def list_registers(self, args) -> list[str]:
         flist = []
         rlist = self.registers
-        if args.get('created_date_ini'):
-            rlist = filter(lambda r: r.created_date >= args['created_date_ini'], rlist)
-        if args.get('created_date_end'):
-            rlist = filter(lambda r: r.created_date <= args['created_date_end'], rlist)
-        if not args.get('finished'):
+        # creation date start
+        if args.cds:
+            rlist = filter(lambda r: r.created_date >= args.cds, rlist)
+        # creation date end
+        if args.cde:
+            rlist = filter(lambda r: r.created_date <= args.cde, rlist)
+        
+        # finished only
+        if args.fo:
+            rlist = filter(lambda r: r.finished, rlist)
+        # only finished (default)
+        elif not args.f:
             rlist = filter(lambda r: not r.finished, rlist)
         
         for r in rlist:
